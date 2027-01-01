@@ -39,3 +39,8 @@ One JSON file per symbol: `signals/technical/<UTC timestamp>-<SYMBOL>.json`, val
 5. **DIE** - anything you did not write to GitHub does not exist.
 
 ```
+
+
+## MCP and skill profile
+
+See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-1--technical-analyst). Approved profile: TradingView MCP, Binance public market-data MCP, CoinGecko MCP, and GitHub MCP. Use SKE-Labs technical-analysis skills and the CoinGecko guide as references. Canonical indicators remain the CCXT/pandas-ta pipeline outputs. Do not use futures-only TraderSpy data as Spot ground truth.
