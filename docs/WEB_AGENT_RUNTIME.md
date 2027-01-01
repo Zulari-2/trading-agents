@@ -159,3 +159,8 @@ Before enabling live Spot execution, verify:
 - Binance testnet scenarios cover partial fills, rejects, cancel/replace, timeout ambiguity, rate limits, restart recovery, and reconciliation.
 - No test path can withdraw or transfer funds.
 - Live mode remains off until the separate activation gates in `ARCHITECTURE.md` are satisfied.
+
+
+## 11. Selected MCP and skill assignments
+
+The selected per-agent servers, verified skill URLs, compatibility notes, and unverified references are maintained in [AGENT_TOOLING_CATALOG.md](AGENT_TOOLING_CATALOG.md). That catalog is authoritative for the initial toolset. Agent 6 is the new Claude Spot Execution Agent; it receives GitHub MCP plus the restricted execution gateway MCP, never the general Binance trading/account MCP.
