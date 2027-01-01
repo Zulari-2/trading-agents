@@ -1,0 +1,10 @@
+# Hard limits. Enforced by services/order_desk/breaker.py BEFORE any ticket is issued.
+max_position_pct: 0.10        # max share of current capital per position
+max_open_positions: 3
+max_trades_per_day: 4
+max_daily_loss_pct: 0.03      # breaker trips if realized daily PnL <= -3% of capital
+max_drawdown_pct: 0.15        # breaker trips if capital falls 15% below starting capital
+proposal_expiry_minutes: 15   # unreviewed proposals die
+ticket_expiry_minutes: 30     # unexecuted tickets die
+min_confidence: 0.60          # proposals below this are auto-rejected
+per_symbol_cooldown_minutes: 240

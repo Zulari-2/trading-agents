@@ -1,0 +1,10 @@
+{
+  "mode": "PAPER",
+  "kill_switch": false,
+  "live_approved": false,
+  "breaker": { "tripped": false, "reason": null, "tripped_at": null },
+  "capital": { "currency": "USDT", "starting": 1000, "current": 1000, "realized_today": 0, "updated_at": null },
+  "pending_ticket": null,
+  "heartbeats": {},
+  "updated_at": null
+}

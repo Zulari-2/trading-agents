@@ -1,0 +1,7 @@
+# Owned by you. Agents may propose changes via PR; they never merge without your review.
+mode: PAPER                # PAPER | LIVE  (LIVE also requires an open LIVE_APPROVED issue)
+base_currency: USDT
+starting_capital: 1000     # update after every deposit/withdrawal
+quote_per_trade_pct: 0.10  # fallback sizing if risk-based sizing is unavailable
+data_source: binance       # ccxt exchange id for public market data
+timeframe: 15m

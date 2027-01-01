@@ -1,0 +1,7 @@
+symbols:
+  - symbol: BTCUSDT
+    coingecko_id: bitcoin
+    name: Bitcoin
+  - symbol: ETHUSDT
+    coingecko_id: ethereum
+    name: Ethereum
