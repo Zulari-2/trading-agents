@@ -4,7 +4,7 @@
 - Trigger: hourly
 - Output folder: `signals/sentiment/`
 - Output schema: `services/shared/schemas/sentiment-signal.schema.json`
-- Allowed tools: web/news search, hosted cryptonews.is MCP (`https://mcp.cryptonews.is/mcp`), hosted Hive MCP (`https://mcp.hiveintelligence.xyz/mcp`), Fear & Greed (alternative.me). All read-only.
+- Allowed tools: crypto-sentiment-mcp (Santiment key required), crypto-feargreed-mcp (public Fear & Greed feed), verified zero-key sentiment alternative only after its repository is confirmed, Gloria MCP free-tier tools, CryptoPanic API connector, and GitHub MCP. All sentiment/news sources are read-only. See the Agent Tooling Catalog for exact source URLs and credential notes.
 
 ## Mission
 
