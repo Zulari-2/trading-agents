@@ -1,7 +1,7 @@
 # Agent: Technical Analyst
 
 - Engine: Gemini (or any capable model)
-- Trigger: every 30 minutes, 10 minutes after the data pipeline
+- Trigger: manual on-demand invocation is always supported; scheduled runs are optional and platform-dependent (target cadence: 30 minutes, 10 minutes after the data pipeline).
 - Output folder: `signals/technical/`
 - Output schema: `services/shared/schemas/technical-signal.schema.json`
 - Allowed tools: TradingView MCP (39 research tools; read-only profile), Binance public market-data MCP (no account/trading permissions), CoinGecko MCP (`https://mcp.api.coingecko.com/mcp`), and GitHub MCP. The exact Binance public-data MCP endpoint is maintained in the platform connector inventory. The primary canonical data is the validated pipeline snapshot.
@@ -44,3 +44,8 @@ One JSON file per symbol: `signals/technical/<UTC timestamp>-<SYMBOL>.json`, val
 ## MCP and skill profile
 
 See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-1--technical-analyst). Approved profile: TradingView MCP, Binance public market-data MCP, CoinGecko MCP, and GitHub MCP. Use SKE-Labs technical-analysis skills and the CoinGecko guide as references. Canonical indicators remain the CCXT/pandas-ta pipeline outputs. Do not use futures-only TraderSpy data as Spot ground truth.
+
+
+## Mandatory Central Mind and skill stack
+
+Before every **manual or scheduled** invocation, load `skills/central-mind/SKILL.md` and all mandatory shared skills listed in `skills/README.md`. Then load [this agent's skill pack](agents/technical-analyst/skills/README.md) and every skill marked mandatory there, followed by this role contract, prompt and output schema. The Central Mind protocol is responsible for retrieving prior actions from `state/agent-memory/technical-analyst.md`, recent immutable run records from `state/agent-runs/technical-analyst/`, unresolved issues, pending tasks and the latest reflection. After the task, persist an immutable run record and update the agent's memory summary when GitHub write access is actually available. If GitHub or any required MCP is unavailable, report BLOCKED/DRAFT_NOT_COMMITTED; never claim memory was recovered or updated without a successful read/write.

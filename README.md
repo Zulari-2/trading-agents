@@ -57,3 +57,8 @@ Instead of Actions, any agent can run as a scheduled task on its own platform. G
 - Mode `PAPER | LIVE` in `config/portfolio.yaml`. LIVE additionally requires a `LIVE_APPROVED` issue opened by you.
 - Kill switch: commit `config/KILL_SWITCH` to halt everything within one cycle.
 - One open ticket at a time; tickets expire; hard limits enforced by code in `services/order_desk/`.
+
+
+## Agent skills and manual operation
+
+All six agents support manual invocation as well as optional scheduled runs. See [Manual Operating Model](docs/MANUAL_OPERATING_MODEL.md), [Skill Installation Guide](docs/AGENT_SKILL_INSTALLATION.md), and the [Skill Registry](skills/README.md). Every agent cold-boots from GitHub Central Mind and logs immutable run records under `state/agent-runs/`; no chat memory is authoritative.

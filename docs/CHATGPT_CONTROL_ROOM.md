@@ -200,3 +200,19 @@ A run is complete only when:
 - and the final report names evidence, actions, and unresolved dependencies.
 
 A well-justified NO_TRADE, VETO, or BLOCKED result is a valid outcome.
+
+## 11. Loadable skills and Central Mind
+
+Before any manual ChatGPT role invocation, load:
+- `skills/central-mind/SKILL.md`
+- every mandatory shared skill in `skills/README.md`
+- the selected agent's `agents/<agent>/skills/README.md` pack
+- role contract, prompt and relevant schema
+
+Every run should recover prior actions from `state/agent-memory/<agent>.md` and recent `state/agent-runs/<agent>/` records, then create a new immutable run record and update the summary if GitHub writes are available. The skill files are repository instructions; GitHub MCP authentication and scope must be connected independently.
+
+## 12. Updated manual-first interaction
+
+Manual requests are first-class, not a fallback mode. The operator can invoke any role from chat by name. Existing schedules can continue independently; when one runs, it uses the same skill stack and Central Mind protocol. The currently enabled task list is provider/account state and is not inferred from this guide.
+
+ChatGPT may perform manual research, GitHub operations, Agent 2/3/5 tasks and preflight checks for any role when tools and inputs permit. It cannot impersonate Gemini or Claude. Agent 6 live/paper order mutations remain unavailable here until the restricted execution gateway is deployed and connected to Claude.

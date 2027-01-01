@@ -157,3 +157,24 @@ No architecture or AI model guarantees profitability. Live activation is a separ
 - [Agent MCP and Skill Tooling Catalog](AGENT_TOOLING_CATALOG.md)
 - [Web-app agent runtime](WEB_AGENT_RUNTIME.md)
 - [Runbook](RUNBOOK.md)
+
+
+## Current operating model: manual-first with optional schedules
+
+This section supersedes any earlier wording that implies an agent can run only on a fixed schedule. All six agents support **manual on-demand invocation** through their designated web application or an explicitly documented manual control-room preflight. Scheduled runs are optional triggers and must execute the same cold-boot, permissions, schemas, skill stack and logging protocol. The owner can ask for an agent by number/name at any time; a manual invocation does not require or consume a Scheduled-task slot.
+
+Every run loads `skills/central-mind/SKILL.md`, the mandatory shared skills in `skills/README.md`, and that agent's role skill pack. It recovers previous actions from `state/agent-memory/<agent>.md`, recent immutable run records from `state/agent-runs/<agent>/`, pending tasks, unresolved issues and the latest reflection. It writes a new immutable run record and updates its memory summary only when GitHub confirms the writes. A skill cannot authenticate to GitHub by itself; the platform must have a connected GitHub MCP/connector with the required scope.
+
+The current operations are manual-first while connectors and skill packs are being installed. The account may retain a subset of scheduled tasks according to each provider's limit. The exact enabled/paused schedule state must be verified in that provider; this architecture does not claim every agent is scheduled or running continuously.
+
+### Manual authority boundaries
+
+- Agents 1–5 may be manually invoked for their own bounded task but remain limited to their role-specific tool allowlists.
+- Agent 3 can produce a proposal or NO_TRADE but cannot place or manage orders.
+- Agent 4 can review a proposal; it must VETO expired proposals. A daily schedule cannot satisfy the 15-minute proposal expiry. Use a tested event trigger or manually invoke it immediately.
+- Agent 6 remains Claude-only for execution through the restricted Binance Spot Execution Gateway. ChatGPT can perform Agent 6 preflight only until that gateway is deployed, security-tested and explicitly enabled.
+- Missing MCPs, schemas, market snapshots or GitHub write permissions result in BLOCKED/DRAFT_NOT_COMMITTED, not fabricated tool usage or state.
+
+### Central Mind storage
+
+The repository-owned skill registry is in `skills/README.md`. Per-agent skill packs are under `agents/<agent>/skills/`. Persistent navigation summaries are in `state/agent-memory/`; immutable run records are under `state/agent-runs/<agent>/`; operational follow-ups are indexed in `state/pending-tasks.md`. The Git ledger remains append-only and exchange truth must still be reconciled from the future gateway's transactional store.

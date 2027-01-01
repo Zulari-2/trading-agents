@@ -1,7 +1,7 @@
 # Agent: Trader / Synthesizer
 
 - Engine: your strongest model (Claude or GPT)
-- Trigger: every 30 minutes, after both analysts
+- Trigger: manual on-demand invocation is always supported; optional scheduled runs occur only after fresh upstream analyst artifacts.
 - Output folder: `orders/proposals/`
 - Output schema: `services/shared/schemas/order-proposal.schema.json`
 - Allowed tools: GitHub MCP hosted endpoint (`https://api.githubcopilot.com/mcp/`) for reading this repo. Nothing else. You do not fetch market data yourself; you reason over the pipeline artifacts.
@@ -53,3 +53,8 @@ At most one file per run: `orders/proposals/<UTC timestamp>-<proposal_id>.json`.
 ## MCP and skill profile
 
 See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-3--trader--synthesizer). GitHub MCP is the only connector. Do not connect TradingView, Binance, CoinGecko, news, browser research, or exchange account tools. Recommended skill references: marian2js pre-trade-check, thesis-validation, execution-plan-check and portfolio-risk-review. Skills do not authorize order placement.
+
+
+## Mandatory Central Mind and skill stack
+
+Before every **manual or scheduled** invocation, load `skills/central-mind/SKILL.md` and all mandatory shared skills listed in `skills/README.md`. Then load [this agent's skill pack](agents/trader/skills/README.md) and every skill marked mandatory there, followed by this role contract, prompt and output schema. The Central Mind protocol is responsible for retrieving prior actions from `state/agent-memory/trader.md`, recent immutable run records from `state/agent-runs/trader/`, unresolved issues, pending tasks and the latest reflection. After the task, persist an immutable run record and update the agent's memory summary when GitHub write access is actually available. If GitHub or any required MCP is unavailable, report BLOCKED/DRAFT_NOT_COMMITTED; never claim memory was recovered or updated without a successful read/write.

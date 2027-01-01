@@ -171,3 +171,24 @@ The selected per-agent servers, verified skill URLs, compatibility notes, and un
 When Scheduled-task capacity is exhausted, an operator may manually invoke the existing role contracts in a normal ChatGPT conversation. This is an on-demand invocation, not a persistent worker or event listener. The assistant must cold-boot from the repository for each invocation, follow the exact role-specific tool boundary, and report whether the result was actually persisted.
 
 See [CHATGPT_CONTROL_ROOM.md](CHATGPT_CONTROL_ROOM.md) for the current account integration inventory, manual invocation commands, role boundaries, credential rules, and operational status reporting. This interactive path does not change the designated platform or authority of any agent: Agent 6 remains Claude-only for execution, and ChatGPT may perform preflight only until the restricted gateway is deployed and explicitly authorized.
+
+
+## 12. Manual invocation is a first-class trigger
+
+Every role can be invoked manually by the owner in its assigned web app. The manual run follows exactly the same ORIENT/VERIFY/ACT/COMMIT/LOG/DIE protocol as a scheduled run. It loads Central Mind, the shared skills, the role-specific pack, role contract, prompt, schema, state, input artifacts, previous agent memory summary, recent immutable run records, unresolved issues and reflections.
+
+The owner may also invoke a manual preflight from ChatGPT for any role, but ChatGPT must not claim to be running Gemini or Claude. In particular, Agent 6's actual execution authority remains Claude-only; ChatGPT can only inspect and prepare preflight until the restricted gateway is deployed.
+
+## 13. Repository-owned skill architecture
+
+- Mandatory shared skills: `skills/central-mind/`, `skills/shared/`.
+- Role-specific packs: `agents/<agent>/skills/README.md` and the referenced `SKILL.md` files.
+- Skill registry: `skills/README.md`.
+- Installation guide: `docs/AGENT_SKILL_INSTALLATION.md`.
+- Manual operating model: `docs/MANUAL_OPERATING_MODEL.md`.
+
+A loaded skill is instruction material only. MCP servers must be separately connected and authorized in the corresponding web app. Each run must inspect actual tool availability and record which tools were used. If GitHub is not connected or write permission is absent, the agent may not claim Central Mind was updated.
+
+## 14. Central Mind memory protocol
+
+The shared memory navigation summaries are in `state/agent-memory/<agent>.md`. Immutable invocation records are in `state/agent-runs/<agent>/<run-id>.json`. Each agent reads its summary, the latest five run records where available, pending tasks, agent-specific open issues and the latest reflection on every cold boot. Each run writes an immutable record even for NO_TRADE, VETO, BLOCKED or FAILED outcomes when the connector allows it. The summary is a short index; original outputs and run records remain the detailed truth. See `skills/central-mind/SKILL.md`.

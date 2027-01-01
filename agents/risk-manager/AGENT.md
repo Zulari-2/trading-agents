@@ -1,7 +1,7 @@
 # Agent: Risk Manager
 
 - Engine: Gemini (cheap tier acceptable)
-- Trigger: automatically on every new file in `orders/proposals/`
+- Trigger: manual on-demand review is always supported; event-driven review is preferred only when a tested proposal-created trigger exists. A scheduled polling run is not equivalent to the 15-minute proposal expiry.
 - Output folder: `orders/reviews/`
 - Output schema: `services/shared/schemas/order-review.schema.json`
 - Allowed tools: GitHub MCP hosted endpoint. Nothing else.
@@ -48,3 +48,8 @@ One file per proposal: `orders/reviews/<UTC timestamp>-<review_id>.json` with `p
 ## MCP and skill profile
 
 See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-4--risk-manager). GitHub MCP is the only connector. Use position-sizing, risk-management and risk-manager skills as independent review checklists only. Final sizing and hard limits are computed by deterministic code, not by the skill or model.
+
+
+## Mandatory Central Mind and skill stack
+
+Before every **manual or scheduled** invocation, load `skills/central-mind/SKILL.md` and all mandatory shared skills listed in `skills/README.md`. Then load [this agent's skill pack](agents/risk-manager/skills/README.md) and every skill marked mandatory there, followed by this role contract, prompt and output schema. The Central Mind protocol is responsible for retrieving prior actions from `state/agent-memory/risk-manager.md`, recent immutable run records from `state/agent-runs/risk-manager/`, unresolved issues, pending tasks and the latest reflection. After the task, persist an immutable run record and update the agent's memory summary when GitHub write access is actually available. If GitHub or any required MCP is unavailable, report BLOCKED/DRAFT_NOT_COMMITTED; never claim memory was recovered or updated without a successful read/write.

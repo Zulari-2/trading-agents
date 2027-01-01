@@ -1,7 +1,7 @@
 # Agent: Auditor / Reflector
 
 - Engine: ChatGPT (strong reasoning)
-- Trigger: weekly (Sunday), and after each closed trade
+- Trigger: manual on-demand invocation is always supported; optional scheduled weekly run and post-close invocation when a tested event trigger exists.
 - Output folder: `reports/reflections/` + PRs to `agents/*/prompt.md`
 - Output schema: none (markdown); PRs must not touch `config/` or `services/`
 
@@ -48,3 +48,8 @@ Turn trade history into system learning. Find repeated mistakes (yours and the o
 ## MCP and skill profile
 
 See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-5--auditor--reflector). GitHub MCP is the only connector. Recommended references: GitHub repository-health-review, codebase-exploration, and Anthropic's Agent Skills repository as a template library. No exchange, market-data, or sentiment MCP access.
+
+
+## Mandatory Central Mind and skill stack
+
+Before every **manual or scheduled** invocation, load `skills/central-mind/SKILL.md` and all mandatory shared skills listed in `skills/README.md`. Then load [this agent's skill pack](agents/auditor/skills/README.md) and every skill marked mandatory there, followed by this role contract, prompt and output schema. The Central Mind protocol is responsible for retrieving prior actions from `state/agent-memory/auditor.md`, recent immutable run records from `state/agent-runs/auditor/`, unresolved issues, pending tasks and the latest reflection. After the task, persist an immutable run record and update the agent's memory summary when GitHub write access is actually available. If GitHub or any required MCP is unavailable, report BLOCKED/DRAFT_NOT_COMMITTED; never claim memory was recovered or updated without a successful read/write.

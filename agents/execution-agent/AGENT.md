@@ -2,7 +2,7 @@
 
 - **Runtime:** Claude web app only
 - **Authority:** sole AI agent allowed to request Binance Spot order execution
-- **Trigger:** new approved execution task; if event wake-up is unavailable, supported scheduled wake-up before proposal expiry
+- **Trigger:** manual on-demand preflight or an approved Claude execution task. Scheduled/event-driven wake-up is optional and must complete before proposal expiry. ChatGPT can perform preflight only until the restricted gateway exists.
 - **Output:** `orders/executions/`, `ledger/`, and execution state through the gateway workflow
 - **MCP:** official GitHub MCP plus the repository-owned restricted Binance Spot Execution Gateway MCP
 - **Skill:** `agents/execution-agent/skills/claude-spot-execution/SKILL.md`
@@ -57,3 +57,8 @@ Never use prior conversation history as state. If any required input is absent, 
 ## Logging
 
 Each run records run ID, task ID, proposal/review IDs, model/platform, skill version, input commit SHAs, execution plan ID, idempotency key, gateway result, exchange order IDs, fills, fees, state transitions, timestamps and final status. Store concise rationale and evidence, never hidden chain-of-thought.
+
+
+## Mandatory Central Mind and skill stack
+
+Before every **manual or scheduled** invocation, load `skills/central-mind/SKILL.md` and all mandatory shared skills listed in `skills/README.md`. Then load [this agent's skill pack](agents/execution-agent/skills/README.md) and every skill marked mandatory there, followed by this role contract, prompt and output schema. The Central Mind protocol is responsible for retrieving prior actions from `state/agent-memory/execution-agent.md`, recent immutable run records from `state/agent-runs/execution-agent/`, unresolved issues, pending tasks and the latest reflection. After the task, persist an immutable run record and update the agent's memory summary when GitHub write access is actually available. If GitHub or any required MCP is unavailable, report BLOCKED/DRAFT_NOT_COMMITTED; never claim memory was recovered or updated without a successful read/write.
