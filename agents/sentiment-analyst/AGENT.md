@@ -41,3 +41,8 @@ One JSON file per run for market scope, plus one per symbol if you have symbol-s
 5. **DIE** - anything you did not write to GitHub does not exist.
 
 ```
+
+
+## MCP and skill profile
+
+See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-2--sentiment-analyst). Approved profile: crypto-sentiment MCP, Fear & Greed MCP, verified zero-key sentiment alternative, Gloria free-tier MCP, CryptoPanic API connector, and GitHub MCP. The Kukapay crypto-sentiment-mcp requires a Santiment key; do not mistake it for the zero-key alternative. Use the listed sentiment skills only after source and credential review.
