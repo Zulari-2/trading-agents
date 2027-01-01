@@ -95,7 +95,7 @@ The Risk Manager's AI review is advisory. The independent deterministic risk eng
 ### Skills and exact URLs
 
 1. [GitHub MCP repository-health-review](https://github.com/github/github-mcp-server/tree/main/pkg/skills/catalog/skills/repository-health-review) — evidence-based repository maintenance, activity, branch/PR/issue health; read-only.
-2. [codebase-exploration — 404kidwiz/claude-supercode-skills](https://github.com/404kidwiz/claude-supercode-skills/tree/main) — codebase discovery and mapping. Confirm the exact skill folder and review source before installation; a similarly named skill from another repo is not equivalent.
+2. [codebase-exploration — 404kidwiz/claude-supercode-skills](https://www.skills.sh/404kidwiz/claude-supercode-skills/codebase-exploration) — codebase discovery and mapping. Source repository: [404kidwiz/claude-supercode-skills](https://github.com/404kidwiz/claude-supercode-skills). Review the full skill folder before installation.
 3. [Anthropic skills](https://github.com/anthropics/skills) — official examples and templates for writing well-structured Agent Skills. It is a reference/template repository, not a trading-audit skill. Select a relevant repo-analysis skill only after inspecting its actual folder.
 
 The Auditor should focus on evidence-backed performance, operational incidents, agent calibration, reproducibility, data quality, and code/config drift. It must not optimize strategy prompts against a single lucky backtest.
