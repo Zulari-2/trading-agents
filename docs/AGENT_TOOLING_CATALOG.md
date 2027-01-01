@@ -152,3 +152,16 @@ For ChatGPT/Gemini web deployments, do not assume a GitHub SKILL.md URL is auto-
 - GitHub's repository-health-review skill: [https://github.com/github/github-mcp-server/tree/main/pkg/skills/catalog/skills/repository-health-review](https://github.com/github/github-mcp-server/tree/main/pkg/skills/catalog/skills/repository-health-review).
 - CoinGecko guide: [https://github.com/cyanheads/coingecko-mcp-server/tree/main/skills/coingecko-guide](https://github.com/cyanheads/coingecko-mcp-server/tree/main/skills/coingecko-guide).
 - Trader risk checklist: [https://github.com/Jakeschincariol/trader-skill/tree/main/trader-risk](https://github.com/Jakeschincariol/trader-skill/tree/main/trader-risk). Use only as a checklist reference; the broker flow requires user approval.
+
+
+## Repository-owned skill packs (canonical integration layer)
+
+The six agent skill packs are now versioned inside this repository:
+- Agent 1: `agents/technical-analyst/skills/README.md` — market-data-integrity, spot-technical-analysis, CoinGecko asset resolution, plus external reviewed references.
+- Agent 2: `agents/sentiment-analyst/skills/README.md` — news-source verification, sentiment calibration, event-risk calendar.
+- Agent 3: `agents/trader/skills/README.md` — signal synthesis, proposal discipline, NO_TRADE decision.
+- Agent 4: `agents/risk-manager/skills/README.md` — pre-trade risk review, sizing review, behavioral risk review.
+- Agent 5: `agents/auditor/skills/README.md` — trade-performance audit, prompt-improvement governance.
+- Agent 6: `agents/execution-agent/skills/README.md` — Claude Spot execution, order lifecycle/recovery.
+
+All agents load the mandatory shared stack listed in `skills/README.md`: Central Mind, tool availability/provenance, artifact/run logging, schema/fail-closed, manual invocation/scheduling, and skill security/versioning. These repository-owned packs are the canonical baseline. External skill repositories are optional reference material and must be reviewed, pinned and imported separately; they are not silently trusted or auto-installed.

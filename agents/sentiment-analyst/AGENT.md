@@ -1,7 +1,7 @@
 # Agent: Sentiment Analyst
 
 - Engine: ChatGPT (GPT)
-- Trigger: hourly
+- Trigger: manual on-demand invocation is always supported; scheduled hourly runs are optional and platform-dependent.
 - Output folder: `signals/sentiment/`
 - Output schema: `services/shared/schemas/sentiment-signal.schema.json`
 - Allowed tools: crypto-sentiment-mcp (Santiment key required), crypto-feargreed-mcp (public Fear & Greed feed), verified zero-key sentiment alternative only after its repository is confirmed, Gloria MCP free-tier tools, CryptoPanic API connector, and GitHub MCP. All sentiment/news sources are read-only. See the Agent Tooling Catalog for exact source URLs and credential notes.
@@ -46,3 +46,8 @@ One JSON file per run for market scope, plus one per symbol if you have symbol-s
 ## MCP and skill profile
 
 See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-2--sentiment-analyst). Approved profile: crypto-sentiment MCP, Fear & Greed MCP, verified zero-key sentiment alternative, Gloria free-tier MCP, CryptoPanic API connector, and GitHub MCP. The Kukapay crypto-sentiment-mcp requires a Santiment key; do not mistake it for the zero-key alternative. Use the listed sentiment skills only after source and credential review.
+
+
+## Mandatory Central Mind and skill stack
+
+Before every **manual or scheduled** invocation, load `skills/central-mind/SKILL.md` and all mandatory shared skills listed in `skills/README.md`. Then load [this agent's skill pack](agents/sentiment-analyst/skills/README.md) and every skill marked mandatory there, followed by this role contract, prompt and output schema. The Central Mind protocol is responsible for retrieving prior actions from `state/agent-memory/sentiment-analyst.md`, recent immutable run records from `state/agent-runs/sentiment-analyst/`, unresolved issues, pending tasks and the latest reflection. After the task, persist an immutable run record and update the agent's memory summary when GitHub write access is actually available. If GitHub or any required MCP is unavailable, report BLOCKED/DRAFT_NOT_COMMITTED; never claim memory was recovered or updated without a successful read/write.
