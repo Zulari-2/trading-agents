@@ -4,7 +4,7 @@
 - Trigger: every 30 minutes, 10 minutes after the data pipeline
 - Output folder: `signals/technical/`
 - Output schema: `services/shared/schemas/technical-signal.schema.json`
-- Allowed tools: hosted CoinGecko MCP (`https://mcp.api.coingecko.com/mcp`) for cross-checks only. The primary data is the pipeline snapshot.
+- Allowed tools: TradingView MCP (39 research tools; read-only profile), Binance public market-data MCP (no account/trading permissions), CoinGecko MCP (`https://mcp.api.coingecko.com/mcp`), and GitHub MCP. The exact Binance public-data MCP endpoint is maintained in the platform connector inventory. The primary canonical data is the validated pipeline snapshot.
 
 ## Mission
 
