@@ -1,0 +1,58 @@
+name: 05 - Risk Manager (on new proposal)
+
+on:
+  push:
+    paths:
+      - "orders/proposals/**"
+  workflow_dispatch:
+    inputs:
+      proposal:
+        description: "Path to the proposal to review"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: risk-manager
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kill-switch check
+        run: |
+          if [ -f config/KILL_SWITCH ]; then echo "KILL SWITCH engaged: agent skipped"; exit 0; fi
+      - name: Pick newest proposal
+        id: pick
+        run: |
+          P=\${{ github.event.inputs.proposal }}
+          if [ -z "$P" ]; then
+            P=$(ls -1 orders/proposals/*.json 2>/dev/null | sort | tail -1)
+          fi
+          if [ -z "$P" ]; then echo "no proposal found"; exit 0; fi
+          echo "proposal=$P" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.pick.outputs.proposal != ''
+        with:
+          python-version: "3.11"
+      - run: pip install -r services/requirements.txt
+        if: steps.pick.outputs.proposal != ''
+      - name: Run risk manager
+        if: steps.pick.outputs.proposal != ''
+        env:
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: \${{ vars.GEMINI_MODEL }}
+        run: python services/agent_runner/run.py --agent risk-manager --proposal "\${{ steps.pick.outputs.proposal }}"
+      - name: Commit review
+        if: steps.pick.outputs.proposal != ''
+        run: |
+          git config user.name "trading-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add orders/reviews state/system-status.json
+          if git diff --cached --quiet; then echo "no review"; exit 0; fi
+          git commit -m "review(risk): decision on \${{ steps.pick.outputs.proposal }}"
+          git push

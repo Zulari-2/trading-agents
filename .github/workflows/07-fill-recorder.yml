@@ -1,0 +1,78 @@
+name: 07 - Fill Recorder (on /fill or /skip)
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: fill-recorder
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: startsWith(github.event.comment.body, '/fill') || startsWith(github.event.comment.body, '/skip')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract ticket id
+        id: tix
+        env:
+          TITLE: \${{ github.event.issue.title }}
+        run: |
+          TID=$(printf '%s' "$TITLE" | grep -o 'tix-[0-9]*' | head -1)
+          if [ -z "$TID" ]; then echo "no ticket id in title"; exit 0; fi
+          echo "ticket_id=$TID" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.tix.outputs.ticket_id != ''
+        with:
+          python-version: "3.11"
+      - run: pip install -r services/requirements.txt
+        if: steps.tix.outputs.ticket_id != ''
+      - name: Record fill
+        if: steps.tix.outputs.ticket_id != '' && startsWith(github.event.comment.body, '/fill')
+        env:
+          COMMENT: \${{ github.event.comment.body }}
+          CONFIRMED_BY: \${{ github.event.comment.user.login }}
+        run: |
+          FILLJSON=$(printf '%s' "$COMMENT" | sed -n 's#^/fill \\(.*\)#\1#p')
+          python services/order_desk/fill_recorder.py \
+            --ticket "orders/tickets/\${{ steps.tix.outputs.ticket_id }}.json" \
+            --fill "$FILLJSON" \
+            --confirmed-by "$CONFIRMED_BY"
+      - name: Mark skipped
+        if: steps.tix.outputs.ticket_id != '' && startsWith(github.event.comment.body, '/skip')
+        env:
+          TID: \${{ steps.tix.outputs.ticket_id }}
+        run: |
+          python - <<'PY'
+          import json, sys, pathlib
+          p = pathlib.Path("orders/tickets/\${TID}\${'.json'.join([''])}") if False else pathlib.Path("orders/tickets/%s.json" % __import__('os').environ["TID"])
+          t = json.loads(p.read_text())
+          t["status"] = "SKIPPED"
+          p.write_text(json.dumps(t, indent=2) + "\n")
+          s = json.loads(pathlib.Path("state/system-status.json").read_text())
+          s["pending_ticket"] = None
+          pathlib.Path("state/system-status.json").write_text(json.dumps(s, indent=2) + "\n")
+          PY
+      - name: Commit ledger
+        if: steps.tix.outputs.ticket_id != ''
+        run: |
+          git config user.name "trading-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ledger orders/tickets state/system-status.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "ledger: fill recorded for \${{ steps.tix.outputs.ticket_id }}"
+          git push
+      - name: Update issue
+        if: steps.tix.outputs.ticket_id != ''
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue edit \${{ github.event.issue.number }} \
+            --remove-label order-ticket --add-label executed 2>/dev/null || true
+          gh issue close \${{ github.event.issue.number }} --comment "Ledger updated. Reboot any agent to see the new state."

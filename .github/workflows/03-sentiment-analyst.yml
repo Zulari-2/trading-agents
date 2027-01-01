@@ -1,0 +1,40 @@
+name: 03 - Sentiment Analyst
+
+on:
+  schedule:
+    - cron: "40 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sentiment-analyst
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kill-switch check
+        run: |
+          if [ -f config/KILL_SWITCH ]; then echo "KILL SWITCH engaged: agent skipped"; exit 0; fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r services/requirements.txt
+      - name: Run sentiment analyst
+        env:
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: \${{ vars.GEMINI_MODEL }}
+        run: python services/agent_runner/run.py --agent sentiment-analyst
+      - name: Commit signal
+        run: |
+          git config user.name "trading-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add signals/sentiment state/system-status.json
+          if git diff --cached --quiet; then echo "no output"; exit 0; fi
+          git commit -m "signal(sentiment): new analysis"
+          git push

@@ -1,0 +1,40 @@
+name: 08 - Auditor (weekly reflection)
+
+on:
+  schedule:
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auditor
+  cancel-in-progress: false
+
+jobs:
+  reflect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kill-switch check
+        run: |
+          if [ -f config/KILL_SWITCH ]; then echo "KILL SWITCH engaged: agent skipped"; exit 0; fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r services/requirements.txt
+      - name: Run auditor
+        env:
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: \${{ vars.GEMINI_MODEL }}
+        run: python services/agent_runner/run.py --agent auditor
+      - name: Commit reflection
+        run: |
+          git config user.name "trading-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/reflections state/system-status.json
+          if git diff --cached --quiet; then echo "no reflection"; exit 0; fi
+          git commit -m "reflection: weekly audit"
+          git push

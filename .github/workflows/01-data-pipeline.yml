@@ -1,0 +1,37 @@
+name: 01 - Data Pipeline
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-pipeline
+  cancel-in-progress: false
+
+jobs:
+  pull-market-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kill-switch check
+        run: |
+          if [ -f config/KILL_SWITCH ]; then echo "KILL SWITCH engaged: pipeline halted"; exit 0; fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r services/requirements.txt
+      - name: Pull market snapshots
+        run: python services/data_pipeline/pipeline.py
+      - name: Commit snapshots
+        run: |
+          git config user.name "trading-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/market
+          if git diff --cached --quiet; then echo "no new data"; exit 0; fi
+          git commit -m "data: market snapshots \${{ github.event.schedule || 'manual' }}"
+          git push
