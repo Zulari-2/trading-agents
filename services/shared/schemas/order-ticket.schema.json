@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Order Ticket",
+  "type": "object",
+  "required": ["ticket_id", "proposal_id", "review_id", "symbol", "side", "order_type", "quantity", "notional", "entry_band", "stop_loss", "take_profit", "invalidation", "issued_at", "expires_at", "status", "mode"],
+  "properties": {
+    "ticket_id": { "type": "string", "pattern": "^[a-z0-9-]{8,40}$" },
+    "proposal_id": { "type": "string" },
+    "review_id": { "type": "string" },
+    "symbol": { "type": "string" },
+    "side": { "enum": ["BUY", "SELL", "CLOSE"] },
+    "order_type": { "enum": ["MARKET", "LIMIT"] },
+    "quantity": { "type": "number", "exclusiveMinimum": 0 },
+    "notional": { "type": "number", "exclusiveMinimum": 0 },
+    "entry_band": { "type": "object", "required": ["low", "high"], "properties": { "low": { "type": "number" }, "high": { "type": "number" } } },
+    "stop_loss": { "type": "number" },
+    "take_profit": { "type": ["number", "null"] },
+    "invalidation": { "type": "string" },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["ISSUED", "EXECUTING", "CONFIRMED", "EXPIRED", "SKIPPED"] },
+    "mode": { "enum": ["PAPER", "LIVE"] },
+    "issue_url": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}

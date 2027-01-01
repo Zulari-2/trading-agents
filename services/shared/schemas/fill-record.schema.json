@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fill Record",
+  "type": "object",
+  "required": ["fill_id", "ticket_id", "symbol", "side", "quantity", "price", "executed_at", "mode", "confirmed_by"],
+  "properties": {
+    "fill_id": { "type": "string", "pattern": "^[a-z0-9-]{8,40}$" },
+    "ticket_id": { "type": "string" },
+    "proposal_id": { "type": "string" },
+    "symbol": { "type": "string" },
+    "side": { "enum": ["BUY", "SELL", "CLOSE"] },
+    "quantity": { "type": "number", "exclusiveMinimum": 0 },
+    "price": { "type": "number", "exclusiveMinimum": 0 },
+    "fee": { "type": "number", "minimum": 0 },
+    "slippage_bps": { "type": ["number", "null"] },
+    "executed_at": { "type": "string", "format": "date-time" },
+    "mode": { "enum": ["PAPER", "LIVE"] },
+    "confirmed_by": { "type": "string" }
+  },
+  "additionalProperties": false
+}

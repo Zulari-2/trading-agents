@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Order Review",
+  "type": "object",
+  "required": ["review_id", "proposal_id", "decision", "reasons", "checks", "created_at", "model", "prompt_version", "input_commit"],
+  "properties": {
+    "review_id": { "type": "string", "pattern": "^[a-z0-9-]{8,40}$" },
+    "proposal_id": { "type": "string", "pattern": "^[a-z0-9-]{8,40}$" },
+    "decision": { "enum": ["APPROVE", "VETO"] },
+    "reasons": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "checks": {
+      "type": "object",
+      "required": ["confidence_ok", "cooldown_ok", "open_positions_ok", "trades_today_ok", "no_pending_ticket"],
+      "properties": {
+        "confidence_ok": { "type": "boolean" },
+        "cooldown_ok": { "type": "boolean" },
+        "open_positions_ok": { "type": "boolean" },
+        "trades_today_ok": { "type": "boolean" },
+        "no_pending_ticket": { "type": "boolean" }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "model": { "type": "string" },
+    "prompt_version": { "type": "string" },
+    "input_commit": { "type": "string" }
+  },
+  "additionalProperties": false
+}
