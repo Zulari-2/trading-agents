@@ -133,3 +133,22 @@ The harness should:
 The following names from the initial proposal did not resolve to an authoritative source URL with enough confidence: `htx-technical-analysis`, `htx-sentiment-analyst`, `mcp-crypto-sentiment`, and the generic `position-sizing`, `risk-management`, `the-risk-manager` and `risk-manager` slugs without owners. This catalog gives verified equivalents where possible and marks uncertain items rather than inventing links.
 
 Before enabling a skill, inspect its full source, license, scripts, dependencies, network calls, data provenance, tool requirements and prompt-injection surface. Skills are untrusted instructions; they do not grant tools or permissions. Pin production skill sources to a commit SHA and record the reviewed version in the agent run log.
+
+
+## Platform-specific skill installation
+
+The source URLs above identify skill source repositories; they are not all directly installable into every web app. Keep this distinction explicit:
+
+- **Claude web app (Agent 6):** Claude supports custom skills uploaded as ZIPs through its Skills/Plugins interface when code execution and file creation are enabled. Package `agents/execution-agent/skills/claude-spot-execution/` as a ZIP with the skill folder at the ZIP root, upload it, and enable it. Connect the remote GitHub MCP and restricted Execution MCP separately. See [Claude skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and [custom skill packaging](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills).
+- **ChatGPT web app (Agent 2 and Agent 5):** a raw Agent Skills repository is not automatically imported into ChatGPT web. Skills can be bundled inside a ChatGPT plugin; custom remote MCP servers are connected through Plugins. Package any selected skill instructions as a plugin with the MCP connector(s), or use a supported installed plugin that contains the skill. See [Build skills](https://learn.chatgpt.com/docs/build-skills) and [connect custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+- **Gemini web app (Agent 1 and Agent 4):** the documented web-app path is connecting custom MCP apps through Connected Apps. The documentation does not establish generic third-party Agent Skills ZIP import for Gemini web. Keep the skill playbooks in GitHub and place their concise role instructions in the Gem/agent instructions or another supported platform feature; connect the MCP endpoints separately. See [Gemini custom apps](https://support.google.com/gemini/answer/17209137).
+
+For ChatGPT/Gemini web deployments, do not assume a GitHub SKILL.md URL is auto-loaded as an executable skill. Validate how each web app receives the instructions, how it wakes, and whether it can write the required GitHub artifact before counting that agent as operational.
+
+## Exact links and source notes
+
+- SKE-Labs skill collection directory: [https://github.com/SKE-Labs/agent-trading-skills/tree/main/skills](https://github.com/SKE-Labs/agent-trading-skills/tree/main/skills).
+- TraderSpy technical skill's canonical source: [https://github.com/target1m/traderspy-mcp/tree/master/skills/technical-analysis](https://github.com/target1m/traderspy-mcp/tree/master/skills/technical-analysis). The separate MCP is read-only but futures-centric; it is intentionally excluded from Spot canonical inputs.
+- GitHub's repository-health-review skill: [https://github.com/github/github-mcp-server/tree/main/pkg/skills/catalog/skills/repository-health-review](https://github.com/github/github-mcp-server/tree/main/pkg/skills/catalog/skills/repository-health-review).
+- CoinGecko guide: [https://github.com/cyanheads/coingecko-mcp-server/tree/main/skills/coingecko-guide](https://github.com/cyanheads/coingecko-mcp-server/tree/main/skills/coingecko-guide).
+- Trader risk checklist: [https://github.com/Jakeschincariol/trader-skill/tree/main/trader-risk](https://github.com/Jakeschincariol/trader-skill/tree/main/trader-risk). Use only as a checklist reference; the broker flow requires user approval.
