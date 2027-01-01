@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-validation-\${{ github.ref }}
+  group: ci-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

@@ -28,8 +28,10 @@ jobs:
           if [ -f config/KILL_SWITCH ]; then echo "KILL SWITCH engaged: agent skipped"; exit 0; fi
       - name: Pick newest proposal
         id: pick
+        env:
+          INPUT_PROPOSAL: ${{ github.event.inputs.proposal }}
         run: |
-          P=\${{ github.event.inputs.proposal }}
+          P="$INPUT_PROPOSAL"
           if [ -z "$P" ]; then
             P=$(ls -1 orders/proposals/*.json 2>/dev/null | sort | tail -1)
           fi
@@ -44,9 +46,10 @@ jobs:
       - name: Run risk manager
         if: steps.pick.outputs.proposal != ''
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: \${{ vars.GEMINI_MODEL }}
-        run: python services/agent_runner/run.py --agent risk-manager --proposal "\${{ steps.pick.outputs.proposal }}"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          PROPOSAL_PATH: ${{ steps.pick.outputs.proposal }}
+        run: python services/agent_runner/run.py --agent risk-manager --proposal "$PROPOSAL_PATH"
       - name: Commit review
         if: steps.pick.outputs.proposal != ''
         run: |
@@ -54,5 +57,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add orders/reviews state/system-status.json
           if git diff --cached --quiet; then echo "no review"; exit 0; fi
-          git commit -m "review(risk): decision on \${{ steps.pick.outputs.proposal }}"
+          git commit -m "review(risk): decision on new proposal"
           git push

@@ -27,8 +27,8 @@ jobs:
       - run: pip install -r services/requirements.txt
       - name: Run sentiment analyst
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: \${{ vars.GEMINI_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python services/agent_runner/run.py --agent sentiment-analyst
       - name: Commit signal
         run: |

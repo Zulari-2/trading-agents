@@ -27,8 +27,8 @@ jobs:
       - run: pip install -r services/requirements.txt
       - name: Run trader
         env:
-          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: \${{ vars.OPENAI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
         run: python services/agent_runner/run.py --agent trader
       - name: Commit proposal
         run: |

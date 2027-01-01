@@ -31,7 +31,7 @@ jobs:
         id: desk
         run: |
           set -o pipefail
-          python services/order_desk/order_desk.py | tee /tmp/desk.txt || exit \${PIPESTATUS:-0}
+          python services/order_desk/order_desk.py | tee /tmp/desk.txt
           if ! grep -q TICKET_ID= /tmp/desk.txt; then echo "no ticket issued"; exit 0; fi
           TID=$(grep TICKET_ID= /tmp/desk.txt | cut -d= -f2)
           TPATH=$(grep TICKET_PATH= /tmp/desk.txt | cut -d= -f2)
@@ -41,8 +41,8 @@ jobs:
       - name: Create execution issue
         if: steps.desk.outputs.ticket_id != ''
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          TID: \${{ steps.desk.outputs.ticket_id }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TID: ${{ steps.desk.outputs.ticket_id }}
         run: |
           gh issue create \
             --title "ORDER TICKET $TID" \
@@ -50,9 +50,11 @@ jobs:
             --label order-ticket
       - name: Commit ticket and state
         if: steps.desk.outputs.ticket_id != ''
+        env:
+          TID: ${{ steps.desk.outputs.ticket_id }}
         run: |
           git config user.name "trading-bot"
           git config user.email "actions@users.noreply.github.com"
           git add orders/tickets state/system-status.json
-          git commit -m "ticket: issued \${{ steps.desk.outputs.ticket_id }}"
+          git commit -m "ticket: issued $TID"
           git push
