@@ -154,5 +154,6 @@ No architecture or AI model guarantees profitability. Live activation is a separ
 
 ## Related specifications
 
+- [Agent MCP and Skill Tooling Catalog](AGENT_TOOLING_CATALOG.md)
 - [Web-app agent runtime](WEB_AGENT_RUNTIME.md)
 - [Runbook](RUNBOOK.md)

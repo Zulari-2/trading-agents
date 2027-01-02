@@ -1,0 +1,17 @@
+{
+  "proposal_id": "no-trade-20270102-1544",
+  "created_at": "2027-01-02T10:44:56Z",
+  "symbol": "BTCUSDT",
+  "side": "HOLD",
+  "confidence": 0,
+  "thesis": "NO_TRADE: required current technical and sentiment signal artifacts could not be retrieved from the designated repository paths, so confluence, freshness, and contradiction checks cannot be established.",
+  "invalidation": "Re-evaluate only after fresh validated technical and sentiment artifacts are committed.",
+  "inputs": {
+    "technical": "MISSING: signals/technical latest per-symbol artifact not retrievable",
+    "sentiment": "MISSING: signals/sentiment latest artifact not retrievable"
+  },
+  "status": "NO_TRADE",
+  "model": "GPT-6",
+  "prompt_version": "v1",
+  "input_commit": "d6cf6590ada4771955b5d627f8485d4e84096f09"
+}

@@ -48,3 +48,8 @@ At most one file per run: `orders/proposals/<UTC timestamp>-<proposal_id>.json`.
 5. **DIE** - anything you did not write to GitHub does not exist.
 
 ```
+
+
+## MCP and skill profile
+
+See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-3--trader--synthesizer). GitHub MCP is the only connector. Do not connect TradingView, Binance, CoinGecko, news, browser research, or exchange account tools. Recommended skill references: marian2js pre-trade-check, thesis-validation, execution-plan-check and portfolio-risk-review. Skills do not authorize order placement.

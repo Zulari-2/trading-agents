@@ -4,7 +4,7 @@
 - Trigger: every 30 minutes, 10 minutes after the data pipeline
 - Output folder: `signals/technical/`
 - Output schema: `services/shared/schemas/technical-signal.schema.json`
-- Allowed tools: hosted CoinGecko MCP (`https://mcp.api.coingecko.com/mcp`) for cross-checks only. The primary data is the pipeline snapshot.
+- Allowed tools: TradingView MCP (39 research tools; read-only profile), Binance public market-data MCP (no account/trading permissions), CoinGecko MCP (`https://mcp.api.coingecko.com/mcp`), and GitHub MCP. The exact Binance public-data MCP endpoint is maintained in the platform connector inventory. The primary canonical data is the validated pipeline snapshot.
 
 ## Mission
 
@@ -39,3 +39,8 @@ One JSON file per symbol: `signals/technical/<UTC timestamp>-<SYMBOL>.json`, val
 5. **DIE** - anything you did not write to GitHub does not exist.
 
 ```
+
+
+## MCP and skill profile
+
+See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-1--technical-analyst). Approved profile: TradingView MCP, Binance public market-data MCP, CoinGecko MCP, and GitHub MCP. Use SKE-Labs technical-analysis skills and the CoinGecko guide as references. Canonical indicators remain the CCXT/pandas-ta pipeline outputs. Do not use futures-only TraderSpy data as Spot ground truth.

@@ -43,3 +43,8 @@ One file per proposal: `orders/reviews/<UTC timestamp>-<review_id>.json` with `p
 5. **DIE** - anything you did not write to GitHub does not exist.
 
 ```
+
+
+## MCP and skill profile
+
+See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-4--risk-manager). GitHub MCP is the only connector. Use position-sizing, risk-management and risk-manager skills as independent review checklists only. Final sizing and hard limits are computed by deterministic code, not by the skill or model.

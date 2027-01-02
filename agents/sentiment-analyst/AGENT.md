@@ -4,7 +4,7 @@
 - Trigger: hourly
 - Output folder: `signals/sentiment/`
 - Output schema: `services/shared/schemas/sentiment-signal.schema.json`
-- Allowed tools: web/news search, hosted cryptonews.is MCP (`https://mcp.cryptonews.is/mcp`), hosted Hive MCP (`https://mcp.hiveintelligence.xyz/mcp`), Fear & Greed (alternative.me). All read-only.
+- Allowed tools: crypto-sentiment-mcp (Santiment key required), crypto-feargreed-mcp (public Fear & Greed feed), verified zero-key sentiment alternative only after its repository is confirmed, Gloria MCP free-tier tools, CryptoPanic API connector, and GitHub MCP. All sentiment/news sources are read-only. See the Agent Tooling Catalog for exact source URLs and credential notes.
 
 ## Mission
 
@@ -41,3 +41,8 @@ One JSON file per run for market scope, plus one per symbol if you have symbol-s
 5. **DIE** - anything you did not write to GitHub does not exist.
 
 ```
+
+
+## MCP and skill profile
+
+See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-2--sentiment-analyst). Approved profile: crypto-sentiment MCP, Fear & Greed MCP, verified zero-key sentiment alternative, Gloria free-tier MCP, CryptoPanic API connector, and GitHub MCP. The Kukapay crypto-sentiment-mcp requires a Santiment key; do not mistake it for the zero-key alternative. Use the listed sentiment skills only after source and credential review.

@@ -43,3 +43,8 @@ Turn trade history into system learning. Find repeated mistakes (yours and the o
 5. **DIE** - anything you did not write to GitHub does not exist.
 
 ```
+
+
+## MCP and skill profile
+
+See [Agent Tooling Catalog](../../docs/AGENT_TOOLING_CATALOG.md#agent-5--auditor--reflector). GitHub MCP is the only connector. Recommended references: GitHub repository-health-review, codebase-exploration, and Anthropic's Agent Skills repository as a template library. No exchange, market-data, or sentiment MCP access.
